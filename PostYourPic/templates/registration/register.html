@@ -1,0 +1,16 @@
+{% extends "layout.html" %}
+
+{% block title %}Create account | PostYourPic{% endblock %}
+
+{% block content %}
+<section class="mx-auto max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+    <p class="text-sm font-semibold uppercase tracking-[0.14em] text-indigo-600">Join the community</p>
+    <h1 class="mt-2 text-2xl font-bold tracking-tight text-slate-950">Create your account</h1>
+    <form method="post" class="form-surface mt-7">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="mt-2 w-full rounded-xl bg-indigo-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-indigo-700 focus:outline-none focus:ring-4 focus:ring-indigo-200">Create account</button>
+    </form>
+    <p class="mt-6 text-center text-sm text-slate-600">Already have an account? <a href="{% url 'login' %}" class="font-semibold text-indigo-700 hover:text-indigo-900">Log in</a></p>
+</section>
+{% endblock %}

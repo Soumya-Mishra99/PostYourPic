@@ -1,0 +1,17 @@
+{% extends "layout.html" %}
+
+{% block title %}Log in | PostYourPic{% endblock %}
+
+{% block content %}
+<section class="mx-auto max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+    <p class="text-sm font-semibold uppercase tracking-[0.14em] text-indigo-600">Welcome back</p>
+    <h1 class="mt-2 text-2xl font-bold tracking-tight text-slate-950">Log in to your account</h1>
+    <form method="post" class="form-surface mt-7">
+        {% csrf_token %}
+        {{ form.as_p }}
+        {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+        <button type="submit" class="mt-2 w-full rounded-xl bg-indigo-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-indigo-700 focus:outline-none focus:ring-4 focus:ring-indigo-200">Log in</button>
+    </form>
+    <p class="mt-6 text-center text-sm text-slate-600">New here? <a href="{% url 'register' %}" class="font-semibold text-indigo-700 hover:text-indigo-900">Create an account</a></p>
+</section>
+{% endblock %}

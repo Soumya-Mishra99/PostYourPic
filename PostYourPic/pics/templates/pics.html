@@ -1,0 +1,15 @@
+{% extends "layout.html" %}
+
+{% block title %}Welcome | PostYourPic{% endblock %}
+
+{% block content %}
+<section class="mx-auto max-w-3xl py-16 text-center sm:py-24">
+    <p class="text-sm font-semibold uppercase tracking-[0.16em] text-indigo-600">PostYourPic community</p>
+    <h1 class="mt-4 text-4xl font-bold tracking-tight text-slate-950 sm:text-6xl">Share the moments that matter.</h1>
+    <p class="mx-auto mt-6 max-w-2xl text-lg leading-8 text-slate-600">A welcoming space to share photos, discover new perspectives, and connect through the things you love.</p>
+    <div class="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
+        <a href="{% url 'pic_list' %}" class="rounded-xl bg-indigo-600 px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700">Explore the gallery</a>
+        <a href="{% url 'register' %}" class="rounded-xl border border-slate-300 bg-white px-6 py-3 text-sm font-semibold text-slate-700 transition hover:bg-slate-100">Join the community</a>
+    </div>
+</section>
+{% endblock %}

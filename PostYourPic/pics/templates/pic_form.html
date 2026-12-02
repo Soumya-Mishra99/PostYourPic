@@ -1,0 +1,21 @@
+{% extends "layout.html" %}
+
+{% block title %}{% if form.instance.pk %}Edit post{% else %}Create post{% endif %} | PostYourPic{% endblock %}
+
+{% block content %}
+<section class="mx-auto max-w-2xl">
+    <a href="{% url 'pic_list' %}" class="text-sm font-semibold text-indigo-700 hover:text-indigo-900">&larr; Back to gallery</a>
+    <div class="mt-5 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+        <p class="text-sm font-semibold uppercase tracking-[0.14em] text-indigo-600">Your contribution</p>
+        <h1 class="mt-2 text-2xl font-bold tracking-tight text-slate-950">
+            {% if form.instance.pk %}Edit your post{% else %}Share a picture{% endif %}
+        </h1>
+        <p class="mt-2 text-sm leading-6 text-slate-600">Add a caption and an image to share with the community.</p>
+        <form method="post" enctype="multipart/form-data" class="form-surface mt-7">
+        {% csrf_token %}
+        {{ form.as_p }}
+            <button type="submit" class="mt-2 rounded-xl bg-indigo-600 px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700 focus:outline-none focus:ring-4 focus:ring-indigo-200">Save post</button>
+        </form>
+    </div>
+</section>
+{% endblock %}
